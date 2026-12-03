@@ -8,7 +8,7 @@ const PAGINA = 60;
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-const stato = { dati: null, volantini: [], catena: 'tutte', periodo: 'corso', cerca: '', mostrati: PAGINA, vista: 'offerte' };
+const stato = { dati: null, volantini: [], catena: 'tutte', periodo: 'corso', cerca: '', mostrati: PAGINA, vista: 'offerte', soloAlimentari: localStorage.getItem('soloAlimentari') !== '0' };
 
 const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
 const euro = (n) => (n == null ? '' : n.toLocaleString('it-IT', { style: 'currency', currency: 'EUR' }));
@@ -87,6 +87,7 @@ function filtrate() {
   const q = norm(stato.cerca);
   return stato.dati.offerte.filter((o) =>
     (stato.catena === 'tutte' || o.c === stato.catena) &&
+    (!stato.soloAlimentari || o.a !== 0) &&
     inPeriodo(o, stato.periodo) &&
     (!q || norm(`${o.b || ''} ${o.n}`).includes(q)));
 }
@@ -185,6 +186,9 @@ function preparaFiltri() {
     stato.periodo = b.dataset.periodo; stato.mostrati = PAGINA;
     $$('.seg').forEach((x) => x.classList.toggle('attivo', x === b)); disegnaOfferte();
   }));
+  const alim = $('#solo-alimentari');
+  alim.checked = stato.soloAlimentari;
+  alim.addEventListener('change', () => { stato.soloAlimentari = alim.checked; localStorage.setItem('soloAlimentari', alim.checked ? '1' : '0'); stato.mostrati = PAGINA; disegnaOfferte(); });
   let t; $('#cerca').addEventListener('input', (e) => { clearTimeout(t); t = setTimeout(() => { stato.cerca = e.target.value; stato.mostrati = PAGINA; disegnaOfferte(); }, 200); });
   $('#altri-offerte').addEventListener('click', () => { stato.mostrati += PAGINA; disegnaOfferte(); });
   $$('.scheda').forEach((b) => b.addEventListener('click', () => vai(b.dataset.vista)));

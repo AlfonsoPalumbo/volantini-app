@@ -44,9 +44,12 @@
       <div class="filtri">
         <input id="cerca" type="search" placeholder="Cerca prodotto o marca" autocomplete="off">
         <div class="chips" id="chips-catene"></div>
-        <div class="segmenti" role="tablist">
-          <button class="seg attivo" data-periodo="corso">In corso</button>
-          <button class="seg" data-periodo="arrivo">In arrivo</button>
+        <div class="riga-filtri">
+          <div class="segmenti" role="tablist">
+            <button class="seg attivo" data-periodo="corso">In corso</button>
+            <button class="seg" data-periodo="arrivo">In arrivo</button>
+          </div>
+          <label class="interruttore"><input type="checkbox" id="solo-alimentari"> Solo alimentari</label>
         </div>
       </div>
       <p class="conteggio" id="conteggio-offerte"></p>

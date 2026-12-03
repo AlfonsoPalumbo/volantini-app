@@ -60,6 +60,10 @@ input[type="search"], .riga-input input, .accesso input {
 .seg { border: 0; background: transparent; padding: 6px 14px; border-radius: 8px; cursor: pointer; color: var(--tenue); }
 .seg.attivo { background: var(--carta); color: var(--testo); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
 
+.riga-filtri { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; justify-content: space-between; }
+.interruttore { display: inline-flex; align-items: center; gap: 8px; font-size: .9rem; cursor: pointer; user-select: none; }
+.interruttore input { width: 20px; height: 20px; accent-color: var(--accento); }
+
 .conteggio { color: var(--tenue); font-size: .85rem; margin: 6px 4px 8px; }
 .lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 
