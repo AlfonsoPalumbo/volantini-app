@@ -1,6 +1,6 @@
 // Service worker: l'app si apre anche offline; i dati si prendono dalla rete quando possibile.
-const CACHE = 'volantini-v11';
-const GUSCIO = ['./', 'index.html', 'style.css?v=11', 'app.js?v=11', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
+const CACHE = 'volantini-v12';
+const GUSCIO = ['./', 'index.html', 'style.css?v=12', 'app.js?v=12', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(GUSCIO))); self.skipWaiting(); });
 self.addEventListener('activate', (e) => {

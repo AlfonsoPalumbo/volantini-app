@@ -1,7 +1,7 @@
 {
   "name": "Volantini - Arese/Bollate",
   "short_name": "Volantini",
-  "description": "Le offerte dei volantini Lidl, Eurospin ed Esselunga ordinate per sconto.",
+  "description": "Le offerte dei volantini Lidl, Eurospin, Esselunga e Tigros ordinate per sconto.",
   "lang": "it",
   "start_url": "./",
   "scope": "./",

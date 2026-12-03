@@ -12,6 +12,7 @@
   --lidl: #1f5fbf;
   --eurospin: #0b8a8a;
   --esselunga: #8a4fbf;
+  --tigros: #e2401c;
   --raggio: 14px;
   color-scheme: light;
 }
@@ -77,7 +78,7 @@ input[type="search"], .riga-input input, .accesso input {
 .testo { min-width: 0; display: grid; gap: 3px; align-content: start; }
 .riga1 { display: flex; gap: 8px; align-items: center; font-size: .74rem; }
 .catena { font-weight: 700; color: #fff; padding: 1px 7px; border-radius: 6px; }
-.catena.lidl { background: var(--lidl); } .catena.eurospin { background: var(--eurospin); } .catena.esselunga { background: var(--esselunga); }
+.catena.lidl { background: var(--lidl); } .catena.eurospin { background: var(--eurospin); } .catena.esselunga { background: var(--esselunga); } .catena.tigros { background: var(--tigros); }
 .validita { color: var(--tenue); }
 .validita.futuro { color: var(--accento); font-weight: 600; }
 .nome { font-weight: 600; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
