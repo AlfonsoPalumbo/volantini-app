@@ -70,12 +70,13 @@ function disegnaSpesa() {
   const lista = spesa.lista();
   const box = $('#spesa'); box.replaceChildren();
   const ordine = [...Object.keys(stato.dati.catene), 'altro'];
-  let totale = 0;
+  let totale = 0; const perNegozio = [];
   for (const c of ordine) {
     const voci = lista.filter((x) => (x.c || 'altro') === c);
     if (!voci.length) continue;
     const sec = document.createElement('section'); sec.className = 'negozio-spesa';
     const tot = voci.reduce((s, x) => s + (x.p || 0) * (x.q || 1), 0); totale += tot;
+    perNegozio.push([c, tot, voci.filter((x) => !x.p).length]);
     sec.innerHTML = '<h2><span class="catena"></span><span class="totale"></span></h2>';
     $('.catena', sec).textContent = nomeCatena(c); if (c !== 'altro') $('.catena', sec).classList.add(c); else $('.catena', sec).style.background = 'var(--tenue)';
     $('.totale', sec).textContent = `${voci.length} ${voci.length === 1 ? 'prodotto' : 'prodotti'}${tot ? ' · ' + euro(tot) : ''}`;
@@ -101,7 +102,24 @@ function disegnaSpesa() {
     }
     box.append(sec);
   }
-  if (totale) { const p = document.createElement('p'); p.className = 'totale-generale'; p.textContent = `Totale stimato: ${euro(totale)}`; box.append(p); }
+  // riepilogo: totale stimato diviso per negozio
+  if (perNegozio.length) {
+    const r = document.createElement('section'); r.className = 'riepilogo-spesa';
+    r.innerHTML = '<h2>Totale stimato</h2>';
+    for (const [c, tot, senzaPrezzo] of perNegozio) {
+      const riga = document.createElement('div'); riga.className = 'riga-tot';
+      riga.innerHTML = '<span class="catena"></span><span class="nota-tot"></span><b></b>';
+      $('.catena', riga).textContent = nomeCatena(c);
+      if (c !== 'altro') $('.catena', riga).classList.add(c); else $('.catena', riga).style.background = 'var(--tenue)';
+      $('.nota-tot', riga).textContent = senzaPrezzo ? `+ ${senzaPrezzo} senza prezzo` : '';
+      $('b', riga).textContent = tot ? euro(tot) : '—';
+      r.append(riga);
+    }
+    const t = document.createElement('div'); t.className = 'riga-tot complessivo';
+    t.innerHTML = '<span>Totale</span><span></span><b></b>'; $('b', t).textContent = euro(totale);
+    r.append(t);
+    box.append(r);
+  }
   const daPrendere = lista.filter((x) => !x.presa).length;
   $('#conteggio-spesa').textContent = lista.length
     ? `${daPrendere} da prendere su ${lista.length}, divisi per supermercato`
@@ -117,7 +135,11 @@ function testoSpesa() {
     if (!voci.length) continue;
     righe.push('', `*${nomeCatena(c)}*`);
     for (const x of voci) righe.push(`- ${(x.q || 1) > 1 ? x.q + ' x ' : ''}${x.n}${x.f ? ' (' + x.f + ')' : ''}${x.p ? ' – ' + euro(x.p) : ''}`);
+    const tot = voci.reduce((s, x) => s + (x.p || 0) * (x.q || 1), 0);
+    if (tot) righe.push(`Totale ${nomeCatena(c)}: ${euro(tot)}`);
   }
+  const totale = lista.reduce((s, x) => s + (x.p || 0) * (x.q || 1), 0);
+  if (totale) righe.push('', `*Totale stimato: ${euro(totale)}*`);
   return righe.join('\n');
 }
 

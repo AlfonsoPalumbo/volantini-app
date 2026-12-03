@@ -167,4 +167,11 @@ details summary { cursor: pointer; color: var(--tenue); font-size: .85rem; margi
 .azioni-spesa { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 16px; }
 .azioni-spesa button { flex: 1; min-height: 44px; border-radius: 12px; border: 1px solid var(--accento); background: var(--carta); color: var(--accento); font-weight: 600; cursor: pointer; }
 .azioni-spesa .pericolo { border-color: var(--sconto); color: var(--sconto); flex: 0 0 auto; padding: 0 16px; }
-.totale-generale { text-align: right; font-weight: 700; margin: 0 4px 12px; }
+.riepilogo-spesa { background: var(--carta); border-radius: var(--raggio); padding: 12px 14px; margin-bottom: 12px; border: 2px solid var(--primario); }
+.riepilogo-spesa h2 { margin: 0 0 6px; font-size: 1.05rem; }
+.riga-tot { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; padding: 7px 0; border-top: 1px solid var(--linea); }
+.riga-tot:first-of-type { border-top: 0; }
+.riga-tot .nota-tot { color: var(--tenue); font-size: .78rem; }
+.riga-tot b { font-size: 1rem; }
+.riga-tot.complessivo { border-top: 2px solid var(--testo); font-weight: 800; font-size: 1.05rem; }
+.riga-tot.complessivo b { font-size: 1.15rem; }
