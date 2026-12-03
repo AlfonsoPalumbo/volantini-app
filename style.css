@@ -177,3 +177,5 @@ details summary { cursor: pointer; color: var(--tenue); font-size: .85rem; margi
 .riga-tot.complessivo b { font-size: 1.15rem; }
 .negozio-spesa .totale { margin-left: auto; }
 .cestino { border: 1px solid var(--linea); background: var(--carta); border-radius: 10px; width: 36px; height: 36px; font-size: 1.05rem; cursor: pointer; padding: 0; flex: 0 0 auto; }
+.voce .arrivo { display: inline-block; margin: 2px 0; font-size: .74rem; font-weight: 700; color: #7a4b00; background: #ffe9b3; padding: 1px 7px; border-radius: 6px; }
+.voce.futura { background: #fffaf0; }

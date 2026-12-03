@@ -55,7 +55,7 @@ const spesa = {
   salva(l) { localStorage.setItem('spesa', JSON.stringify(l)); aggiornaBadge(); },
   idDi: (o) => norm(`${o.c}|${o.b || ''}|${o.n}|${o.f || ''}|${o.p}`),
   ha(o) { const id = this.idDi(o); return this.lista().some((x) => x.id === id); },
-  aggiungi(o) { if (!this.ha(o)) this.salva([...this.lista(), { id: this.idDi(o), c: o.c, n: o.n, b: o.b, f: o.f, p: o.p, al: o.al, u: o.u, q: 1, presa: false }]); },
+  aggiungi(o) { if (!this.ha(o)) this.salva([...this.lista(), { id: this.idDi(o), c: o.c, n: o.n, b: o.b, f: o.f, p: o.p, dal: o.dal, al: o.al, u: o.u, q: 1, presa: false }]); },
   togli(id) { this.salva(this.lista().filter((x) => x.id !== id)); },
   modifica(id, f) { this.salva(this.lista().map((x) => (x.id === id ? { ...x, ...f(x) } : x))); },
 };
@@ -99,6 +99,7 @@ function disegnaSpesa() {
       d.textContent = [x.b, x.f].filter(Boolean).join(' · ');
       if (x.al && x.al < oggi()) { const s = document.createElement('span'); s.className = 'scaduta'; s.textContent = `${d.textContent ? ' · ' : ''}offerta scaduta il ${gm(x.al)}`; d.append(s); }
       else if (x.al) d.textContent += `${d.textContent ? ' · ' : ''}fino al ${gm(x.al)}`;
+      if (x.dal && x.dal > oggi()) { const s = document.createElement("span"); s.className = "arrivo"; s.textContent = `in offerta dal ${gm(x.dal)}`; r.querySelector(".n").after(s); r.classList.add("futura"); }
       $('.pz', r).textContent = x.p ? euro(x.p * (x.q || 1)) : '';
       $('.qta span', r).textContent = x.q || 1;
       const [meno, piu] = $$('.qta button', r);
@@ -141,7 +142,7 @@ function testoSpesa() {
     const voci = lista.filter((x) => (x.c || 'altro') === c);
     if (!voci.length) continue;
     righe.push('', `*${nomeCatena(c)}*`);
-    for (const x of voci) righe.push(`- ${(x.q || 1) > 1 ? x.q + ' x ' : ''}${x.n}${x.f ? ' (' + x.f + ')' : ''}${x.p ? ' – ' + euro(x.p) : ''}`);
+    for (const x of voci) righe.push(`- ${(x.q || 1) > 1 ? x.q + ' x ' : ''}${x.n}${x.f ? ' (' + x.f + ')' : ''}${x.p ? ' – ' + euro(x.p) : ''}${x.dal && x.dal > oggi() ? ' (offerta dal ' + gm(x.dal) + ')' : ''}`);
     const tot = voci.reduce((s, x) => s + (x.p || 0) * (x.q || 1), 0);
     if (tot) righe.push(`Totale ${nomeCatena(c)}: ${euro(tot)}`);
   }
