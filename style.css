@@ -33,6 +33,14 @@ button, input { font: inherit; }
 .testata .sotto { margin: 2px 0 0; font-size: .82rem; opacity: .85; }
 .aggiornato { font-size: .72rem; opacity: .8; text-align: right; }
 
+.installa {
+  display: flex; align-items: center; gap: 10px; padding: 10px 14px;
+  background: #fff8e1; border-bottom: 1px solid #f0e2b0; font-size: .88rem;
+}
+.installa span { flex: 1; }
+#installa-btn { border: 0; background: var(--primario); color: #fff; padding: 8px 14px; border-radius: 10px; font-weight: 600; cursor: pointer; }
+#installa-chiudi { border: 0; background: transparent; font-size: 1rem; color: var(--tenue); cursor: pointer; }
+
 main { max-width: 760px; margin: 0 auto; padding: 12px 12px 0; }
 
 .filtri { display: grid; gap: 10px; margin-bottom: 8px; }

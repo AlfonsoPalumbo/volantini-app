@@ -189,8 +189,44 @@ function preparaFiltri() {
   $('#form-preferenza').addEventListener('submit', (e) => { e.preventDefault(); prefs.aggiungi($('#nuova-preferenza').value); $('#nuova-preferenza').value = ''; disegnaPerTe(); });
 }
 
+// ---------- installazione sulla schermata Home ----------
+let richiestaInstall = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault(); richiestaInstall = e;
+  $('#installa-testo').textContent = "Aggiungi l'app alla schermata Home";
+  $('#installa-btn').hidden = false;
+  mostraInstalla();
+});
+window.addEventListener('appinstalled', () => { $('#installa').hidden = true; localStorage.setItem('installata', '1'); });
+function mostraInstalla() {
+  const giaApp = matchMedia('(display-mode: standalone)').matches || localStorage.getItem('installata') || sessionStorage.getItem('no-installa');
+  if (!giaApp) $('#installa').hidden = false;
+}
+function preparaInstalla() {
+  $('#installa-btn').addEventListener('click', async () => {
+    if (!richiestaInstall) return;
+    richiestaInstall.prompt();
+    const r = await richiestaInstall.userChoice; richiestaInstall = null;
+    if (r.outcome === 'accepted') $('#installa').hidden = true;
+  });
+  $('#installa-chiudi').addEventListener('click', () => { $('#installa').hidden = true; sessionStorage.setItem('no-installa', '1'); });
+  // se dopo qualche secondo il browser non propone l'installazione, spiega come fare
+  setTimeout(() => {
+    if (richiestaInstall) return;
+    const ua = navigator.userAgent;
+    const interno = /; wv\)|FBAN|FBAV|Instagram|WhatsApp|Line\/|GSA\//.test(ua);
+    $('#installa-btn').hidden = true;
+    $('#installa-testo').textContent = interno
+      ? 'Stai usando il browser interno di un\'altra app: apri questo link in Chrome per installarla.'
+      : /iPhone|iPad/.test(ua) ? 'Tocca Condividi e poi "Aggiungi a Home".'
+      : 'Per installarla: menu ⋮ di Chrome → "Aggiungi a schermata Home" o "Installa app".';
+    mostraInstalla();
+  }, 4000);
+}
+
 async function avvia() {
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  preparaInstalla();
   await controllaAccesso();
   try {
     const [o, v] = await Promise.all([fetch('data/offerte.json').then((r) => r.json()), fetch('data/volantini.json').then((r) => r.json()).catch(() => ({ volantini: [] }))]);
