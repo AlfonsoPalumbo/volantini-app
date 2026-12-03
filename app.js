@@ -228,7 +228,7 @@ function preparaInstalla() {
 
 async function avvia() {
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
-  preparaInstalla();
+  try { preparaInstalla(); } catch (e) { console.error(e); }
   await controllaAccesso();
   try {
     const [o, v] = await Promise.all([fetch('data/offerte.json').then((r) => r.json()), fetch('data/volantini.json').then((r) => r.json()).catch(() => ({ volantini: [] }))]);
