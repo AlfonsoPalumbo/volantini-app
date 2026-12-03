@@ -175,3 +175,5 @@ details summary { cursor: pointer; color: var(--tenue); font-size: .85rem; margi
 .riga-tot b { font-size: 1rem; }
 .riga-tot.complessivo { border-top: 2px solid var(--testo); font-weight: 800; font-size: 1.05rem; }
 .riga-tot.complessivo b { font-size: 1.15rem; }
+.negozio-spesa .totale { margin-left: auto; }
+.cestino { border: 1px solid var(--linea); background: var(--carta); border-radius: 10px; width: 36px; height: 36px; font-size: 1.05rem; cursor: pointer; padding: 0; flex: 0 0 auto; }

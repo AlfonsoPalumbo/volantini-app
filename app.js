@@ -77,7 +77,14 @@ function disegnaSpesa() {
     const sec = document.createElement('section'); sec.className = 'negozio-spesa';
     const tot = voci.reduce((s, x) => s + (x.p || 0) * (x.q || 1), 0); totale += tot;
     perNegozio.push([c, tot, voci.filter((x) => !x.p).length]);
-    sec.innerHTML = '<h2><span class="catena"></span><span class="totale"></span></h2>';
+    sec.innerHTML = '<h2><span class="catena"></span><span class="totale"></span><button type="button" class="cestino">🗑</button></h2>';
+    const cest = $('.cestino', sec);
+    cest.setAttribute('aria-label', `Svuota la lista di ${nomeCatena(c)}`); cest.title = cest.getAttribute('aria-label');
+    cest.onclick = () => {
+      if (!confirm(`Togliere tutti i ${voci.length} prodotti di ${nomeCatena(c)} dalla lista?`)) return;
+      spesa.salva(spesa.lista().filter((x) => (x.c || 'altro') !== c));
+      disegnaSpesa(); // ridisegna: spariscono il negozio e la sua riga nel totale stimato
+    };
     $('.catena', sec).textContent = nomeCatena(c); if (c !== 'altro') $('.catena', sec).classList.add(c); else $('.catena', sec).style.background = 'var(--tenue)';
     $('.totale', sec).textContent = `${voci.length} ${voci.length === 1 ? 'prodotto' : 'prodotti'}${tot ? ' · ' + euro(tot) : ''}`;
     for (const x of voci) {
