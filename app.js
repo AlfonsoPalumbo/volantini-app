@@ -65,7 +65,9 @@ function cardOfferta(o) {
   $('.dettagli', li).textContent = [o.b, o.f].filter(Boolean).join(' · ');
   $('.prezzo', li).textContent = euro(o.p);
   $('.pieno', li).textContent = o.pp ? euro(o.pp) : '';
-  if (o.m) $('.mecc', li).textContent = o.m; else $('.mecc', li).remove();
+  const etichette = [o.m, o.x ? 'dal volantino' : null].filter(Boolean).join(' · ');
+  if (etichette) $('.mecc', li).textContent = etichette; else $('.mecc', li).remove();
+  if (o.x) li.title = 'Prodotto letto automaticamente dalle pagine del volantino: verifica il prezzo sul volantino.';
   $('.sconto', li).textContent = o.s ? `-${o.s}%` : '';
   const st = $('.stella', li);
   const t = termineDi(o);
