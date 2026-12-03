@@ -9,7 +9,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
   <!-- accesso demo -->
@@ -77,6 +77,25 @@
       <ul class="lista" id="lista-perte"></ul>
     </section>
 
+    <!-- LISTA DELLA SPESA, divisa per supermercato -->
+    <section id="vista-spesa" class="vista" hidden>
+      <p class="conteggio" id="conteggio-spesa"></p>
+      <div id="spesa"></div>
+      <div class="box">
+        <h2>Aggiungi a mano</h2>
+        <form id="form-spesa" class="riga-input">
+          <input id="spesa-testo" placeholder="es. pane, latte…" autocomplete="off">
+          <select id="spesa-catena" aria-label="Supermercato"></select>
+          <button type="submit">+</button>
+        </form>
+      </div>
+      <div class="azioni-spesa">
+        <button type="button" id="spesa-condividi">Condividi lista</button>
+        <button type="button" id="spesa-presi">Togli i presi</button>
+        <button type="button" id="spesa-svuota" class="pericolo">Svuota</button>
+      </div>
+    </section>
+
     <!-- CATALOGHI -->
     <section id="vista-cataloghi" class="vista" hidden>
       <div id="cataloghi"></div>
@@ -86,6 +105,7 @@
   <nav class="schede">
     <button class="scheda attiva" data-vista="offerte"><span aria-hidden="true">％</span>Offerte</button>
     <button class="scheda" data-vista="perte"><span aria-hidden="true">★</span>Per te</button>
+    <button class="scheda" data-vista="spesa"><span aria-hidden="true">🛒<b class="badge" id="badge-spesa" hidden></b></span>Spesa</button>
     <button class="scheda" data-vista="cataloghi"><span aria-hidden="true">▤</span>Cataloghi</button>
   </nav>
 
@@ -101,10 +121,11 @@
         </div>
       </a>
       <span class="sconto"></span>
+      <button class="piu" type="button" aria-label="Aggiungi alla lista della spesa">+</button>
       <button class="stella" aria-label="Aggiungi ai tuoi prodotti">☆</button>
     </li>
   </template>
 
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>

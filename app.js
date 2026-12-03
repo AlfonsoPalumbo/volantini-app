@@ -48,6 +48,102 @@ const corrisponde = (o, t) => {
   return norm(t).split(' ').every((w) => testo.includes(' ' + w) || testo.includes(w + ' '));
 };
 
+// ---------- lista della spesa (salvata sul telefono) ----------
+// voce: { id, c, n, b, f, p, al, u, q, presa, mano }
+const spesa = {
+  lista() { try { return JSON.parse(localStorage.getItem('spesa') || '[]'); } catch { return []; } },
+  salva(l) { localStorage.setItem('spesa', JSON.stringify(l)); aggiornaBadge(); },
+  idDi: (o) => norm(`${o.c}|${o.b || ''}|${o.n}|${o.f || ''}|${o.p}`),
+  ha(o) { const id = this.idDi(o); return this.lista().some((x) => x.id === id); },
+  aggiungi(o) { if (!this.ha(o)) this.salva([...this.lista(), { id: this.idDi(o), c: o.c, n: o.n, b: o.b, f: o.f, p: o.p, al: o.al, u: o.u, q: 1, presa: false }]); },
+  togli(id) { this.salva(this.lista().filter((x) => x.id !== id)); },
+  modifica(id, f) { this.salva(this.lista().map((x) => (x.id === id ? { ...x, ...f(x) } : x))); },
+};
+function aggiornaBadge() {
+  const n = spesa.lista().filter((x) => !x.presa).length;
+  const b = $('#badge-spesa'); if (!b) return;
+  b.textContent = n; b.hidden = !n;
+}
+const nomeCatena = (c) => stato.dati?.catene[c]?.nome || (c === 'altro' ? 'Altro' : c);
+
+function disegnaSpesa() {
+  const lista = spesa.lista();
+  const box = $('#spesa'); box.replaceChildren();
+  const ordine = [...Object.keys(stato.dati.catene), 'altro'];
+  let totale = 0;
+  for (const c of ordine) {
+    const voci = lista.filter((x) => (x.c || 'altro') === c);
+    if (!voci.length) continue;
+    const sec = document.createElement('section'); sec.className = 'negozio-spesa';
+    const tot = voci.reduce((s, x) => s + (x.p || 0) * (x.q || 1), 0); totale += tot;
+    sec.innerHTML = '<h2><span class="catena"></span><span class="totale"></span></h2>';
+    $('.catena', sec).textContent = nomeCatena(c); if (c !== 'altro') $('.catena', sec).classList.add(c); else $('.catena', sec).style.background = 'var(--tenue)';
+    $('.totale', sec).textContent = `${voci.length} ${voci.length === 1 ? 'prodotto' : 'prodotti'}${tot ? ' · ' + euro(tot) : ''}`;
+    for (const x of voci) {
+      const r = document.createElement('div'); r.className = 'voce' + (x.presa ? ' presa' : '');
+      r.innerHTML = '<input type="checkbox" aria-label="Preso"><div><div class="n"></div><div class="d"></div></div>'
+        + '<div class="voce-destra"><span class="pz"></span><span class="qta"><button type="button" aria-label="Meno">−</button><span></span><button type="button" aria-label="Più">+</button></span></div>'
+        + '<button type="button" class="togli" aria-label="Togli">✕</button>';
+      $('input', r).checked = !!x.presa;
+      $('input', r).onchange = (e) => { spesa.modifica(x.id, () => ({ presa: e.target.checked })); disegnaSpesa(); };
+      $('.n', r).textContent = x.n;
+      const d = $('.d', r);
+      d.textContent = [x.b, x.f].filter(Boolean).join(' · ');
+      if (x.al && x.al < oggi()) { const s = document.createElement('span'); s.className = 'scaduta'; s.textContent = `${d.textContent ? ' · ' : ''}offerta scaduta il ${gm(x.al)}`; d.append(s); }
+      else if (x.al) d.textContent += `${d.textContent ? ' · ' : ''}fino al ${gm(x.al)}`;
+      $('.pz', r).textContent = x.p ? euro(x.p * (x.q || 1)) : '';
+      $('.qta span', r).textContent = x.q || 1;
+      const [meno, piu] = $$('.qta button', r);
+      meno.onclick = () => { if ((x.q || 1) > 1) spesa.modifica(x.id, (v) => ({ q: (v.q || 1) - 1 })); else spesa.togli(x.id); disegnaSpesa(); };
+      piu.onclick = () => { spesa.modifica(x.id, (v) => ({ q: (v.q || 1) + 1 })); disegnaSpesa(); };
+      $('.togli', r).onclick = () => { spesa.togli(x.id); disegnaSpesa(); };
+      sec.append(r);
+    }
+    box.append(sec);
+  }
+  if (totale) { const p = document.createElement('p'); p.className = 'totale-generale'; p.textContent = `Totale stimato: ${euro(totale)}`; box.append(p); }
+  const daPrendere = lista.filter((x) => !x.presa).length;
+  $('#conteggio-spesa').textContent = lista.length
+    ? `${daPrendere} da prendere su ${lista.length}, divisi per supermercato`
+    : 'La lista è vuota: tocca + su un\'offerta per aggiungerla, oppure aggiungi qualcosa a mano qui sotto.';
+  $('.azioni-spesa').hidden = !lista.length;
+}
+
+function testoSpesa() {
+  const lista = spesa.lista().filter((x) => !x.presa);
+  const righe = ['🛒 Lista della spesa'];
+  for (const c of [...Object.keys(stato.dati.catene), 'altro']) {
+    const voci = lista.filter((x) => (x.c || 'altro') === c);
+    if (!voci.length) continue;
+    righe.push('', `*${nomeCatena(c)}*`);
+    for (const x of voci) righe.push(`- ${(x.q || 1) > 1 ? x.q + ' x ' : ''}${x.n}${x.f ? ' (' + x.f + ')' : ''}${x.p ? ' – ' + euro(x.p) : ''}`);
+  }
+  return righe.join('\n');
+}
+
+function preparaSpesa() {
+  const sel = $('#spesa-catena');
+  sel.replaceChildren(...[...Object.entries(stato.dati.catene).map(([k, v]) => [k, v.nome]), ['altro', 'Altro']]
+    .map(([k, nome]) => { const o = document.createElement('option'); o.value = k; o.textContent = nome; return o; }));
+  $('#form-spesa').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const t = $('#spesa-testo').value.trim(); if (!t) return;
+    const l = spesa.lista();
+    l.push({ id: 'mano-' + Date.now(), c: sel.value, n: t, q: 1, presa: false, mano: true });
+    spesa.salva(l); $('#spesa-testo').value = ''; disegnaSpesa();
+  });
+  $('#spesa-presi').onclick = () => { spesa.salva(spesa.lista().filter((x) => !x.presa)); disegnaSpesa(); };
+  $('#spesa-svuota').onclick = () => { if (confirm('Svuotare tutta la lista della spesa?')) { spesa.salva([]); disegnaSpesa(); } };
+  $('#spesa-condividi').onclick = async () => {
+    const testo = testoSpesa();
+    try {
+      if (navigator.share) await navigator.share({ text: testo });
+      else { await navigator.clipboard.writeText(testo); alert('Lista copiata: incollala dove vuoi.'); }
+    } catch {}
+  };
+  aggiornaBadge();
+}
+
 // ---------- rendering offerte ----------
 function cardOfferta(o) {
   const li = $('#tpl-offerta').content.firstElementChild.cloneNode(true);
@@ -73,6 +169,10 @@ function cardOfferta(o) {
   const t = termineDi(o);
   const aggiorna = () => { const on = prefs.ha(t); st.textContent = on ? '★' : '☆'; st.classList.toggle('attiva', on); st.title = on ? `Togli "${t}" dai tuoi prodotti` : `Aggiungi "${t}" ai tuoi prodotti`; };
   aggiorna();
+  const piu = $('.piu', li);
+  const aggPiu = () => { const on = spesa.ha(o); piu.textContent = on ? '✓' : '+'; piu.classList.toggle('in-lista', on); piu.title = on ? 'Nella lista della spesa (tocca per togliere)' : 'Aggiungi alla lista della spesa'; };
+  aggPiu();
+  piu.addEventListener('click', () => { spesa.ha(o) ? spesa.togli(spesa.idDi(o)) : spesa.aggiungi(o); aggPiu(); });
   st.addEventListener('click', () => { prefs.ha(t) ? prefs.togli(prefs.lista().find((x) => norm(x) === norm(t))) : prefs.aggiungi(t); aggiorna(); if (stato.vista === 'perte') disegnaPerTe(); });
   return li;
 }
@@ -162,15 +262,16 @@ function disegnaCataloghi() {
 }
 
 // ---------- navigazione ----------
-const TITOLI = { offerte: 'Offerte', perte: 'Giulia per te', cataloghi: 'Cataloghi' };
+const TITOLI = { offerte: 'Offerte', perte: 'Giulia per te', spesa: 'Lista della spesa', cataloghi: 'Cataloghi' };
 function vai(vista) {
   stato.vista = vista;
-  for (const v of ['offerte', 'perte', 'cataloghi']) $(`#vista-${v}`).hidden = v !== vista;
+  for (const v of ['offerte', 'perte', 'spesa', 'cataloghi']) $(`#vista-${v}`).hidden = v !== vista;
   $$('.scheda').forEach((b) => b.classList.toggle('attiva', b.dataset.vista === vista));
   $('#titolo').textContent = TITOLI[vista];
   if (vista === 'offerte') disegnaOfferte();
   if (vista === 'perte') disegnaPerTe();
   if (vista === 'cataloghi') disegnaCataloghi();
+  if (vista === 'spesa') disegnaSpesa();
   window.scrollTo(0, 0);
 }
 
@@ -241,6 +342,7 @@ async function avvia() {
   const agg = new Date(stato.dati.aggiornato);
   $('#aggiornato').textContent = `aggiornato\n${agg.toLocaleDateString('it-IT')} ${agg.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}`;
   preparaFiltri();
+  preparaSpesa();
   vai('offerte');
 }
 avvia();

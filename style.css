@@ -119,12 +119,12 @@ details summary { cursor: pointer; color: var(--tenue); font-size: .85rem; margi
 
 .schede {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 6;
-  display: grid; grid-template-columns: repeat(3, 1fr);
+  display: grid; grid-template-columns: repeat(4, 1fr);
   background: var(--carta); border-top: 1px solid var(--linea);
   padding-bottom: env(safe-area-inset-bottom);
 }
 .scheda { border: 0; background: transparent; padding: 8px 0 10px; display: grid; gap: 2px; justify-items: center; color: var(--tenue); font-size: .75rem; cursor: pointer; }
-.scheda span { font-size: 1.2rem; line-height: 1.2; }
+.scheda span { font-size: 1.2rem; line-height: 1.2; position: relative; }
 .scheda.attiva { color: var(--accento); font-weight: 700; }
 
 .accesso { position: fixed; inset: 0; z-index: 20; background: var(--primario); display: grid; place-items: center; padding: 24px; }
@@ -134,3 +134,37 @@ details summary { cursor: pointer; color: var(--tenue); font-size: .85rem; margi
 .accesso-box input, .accesso-box button { width: 100%; height: 46px; }
 .errore { color: var(--sconto) !important; }
 [hidden] { display: none !important; }
+
+/* ---------- lista della spesa ---------- */
+.piu {
+  position: absolute; bottom: 50px; right: 10px; width: 32px; height: 32px; border-radius: 50%;
+  border: 2px solid var(--accento); background: var(--carta); color: var(--accento);
+  font-size: 1.25rem; font-weight: 700; line-height: 1; cursor: pointer; display: grid; place-items: center; padding: 0;
+}
+.piu.in-lista { background: var(--primario); border-color: var(--primario); color: var(--su-primario); }
+.offerta .link { min-height: 120px; }
+.badge {
+  position: absolute; top: -6px; right: -14px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px;
+  background: var(--sconto); color: #fff; font-size: .68rem; font-weight: 700; line-height: 18px; text-align: center;
+}
+.negozio-spesa { background: var(--carta); border-radius: var(--raggio); padding: 12px 14px; margin-bottom: 12px; }
+.negozio-spesa h2 { margin: 0 0 6px; font-size: 1.05rem; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.negozio-spesa .totale { font-size: .9rem; color: var(--tenue); font-weight: 600; }
+.voce { display: grid; grid-template-columns: 26px 1fr auto auto; gap: 8px; align-items: center; padding: 9px 0; border-top: 1px solid var(--linea); }
+.voce:first-of-type { border-top: 0; }
+.voce input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--accento); }
+.voce .n { font-weight: 600; line-height: 1.25; }
+.voce .d { color: var(--tenue); font-size: .78rem; }
+.voce .d .scaduta { color: var(--sconto); font-weight: 600; }
+.voce.presa .n, .voce.presa .pz { text-decoration: line-through; color: var(--tenue); }
+.voce .pz { font-weight: 700; white-space: nowrap; text-align: right; }
+.qta { display: inline-flex; align-items: center; gap: 2px; }
+.qta button, .voce .togli { width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--linea); background: var(--carta); cursor: pointer; padding: 0; }
+.qta span { min-width: 18px; text-align: center; font-weight: 600; }
+.voce .togli { border: 0; color: var(--tenue); }
+.voce-destra { display: grid; justify-items: end; gap: 4px; }
+#form-spesa select { border: 1px solid var(--linea); border-radius: 12px; background: var(--carta); padding: 0 8px; }
+.azioni-spesa { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 16px; }
+.azioni-spesa button { flex: 1; min-height: 44px; border-radius: 12px; border: 1px solid var(--accento); background: var(--carta); color: var(--accento); font-weight: 600; cursor: pointer; }
+.azioni-spesa .pericolo { border-color: var(--sconto); color: var(--sconto); flex: 0 0 auto; padding: 0 16px; }
+.totale-generale { text-align: right; font-weight: 700; margin: 0 4px 12px; }
