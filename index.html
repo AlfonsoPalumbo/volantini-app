@@ -29,20 +29,24 @@
       <h1 id="titolo">Offerte</h1>
       <p class="sotto" id="zona">Arese / Bollate</p>
     </div>
-    <span class="aggiornato" id="aggiornato"></span>
+    <div class="destra">
+      <button class="installa-btn" id="installa-btn" type="button" hidden>⬇ Installa</button>
+      <span class="aggiornato" id="aggiornato"></span>
+    </div>
   </header>
 
-  <div class="installa" id="installa" hidden>
-    <span id="installa-testo">Aggiungi l'app alla schermata Home</span>
-    <button id="installa-btn" type="button">Installa</button>
-    <button id="installa-chiudi" type="button" aria-label="Chiudi">✕</button>
-  </div>
+  <!-- istruzioni quando il telefono non permette l'installazione diretta -->
+  <dialog id="installa-guida" class="guida">
+    <h2>Installa l'app</h2>
+    <ol id="installa-passi"></ol>
+    <form method="dialog"><button>Ho capito</button></form>
+  </dialog>
 
   <main>
     <!-- HOME: tutte le offerte per % di sconto -->
     <section id="vista-offerte" class="vista">
       <div class="filtri">
-        <input id="cerca" type="search" placeholder="Cerca prodotto o marca" autocomplete="off">
+        <input id="cerca" type="search" placeholder="Giulia, cerca un prodotto o una marca" autocomplete="off">
         <div class="chips" id="chips-catene"></div>
         <div class="riga-filtri">
           <div class="segmenti" role="tablist">

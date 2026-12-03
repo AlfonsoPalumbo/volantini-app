@@ -162,7 +162,7 @@ function disegnaCataloghi() {
 }
 
 // ---------- navigazione ----------
-const TITOLI = { offerte: 'Offerte', perte: 'Per te', cataloghi: 'Cataloghi' };
+const TITOLI = { offerte: 'Offerte', perte: 'Giulia per te', cataloghi: 'Cataloghi' };
 function vai(vista) {
   stato.vista = vista;
   for (const v of ['offerte', 'perte', 'cataloghi']) $(`#vista-${v}`).hidden = v !== vista;
@@ -196,38 +196,34 @@ function preparaFiltri() {
 }
 
 // ---------- installazione sulla schermata Home ----------
+// Pulsante "Installa" sempre visibile (tranne quando l'app è già aperta come app installata):
+// se il browser lo permette apre la richiesta di installazione, altrimenti mostra i passaggi.
 let richiestaInstall = null;
-window.addEventListener('beforeinstallprompt', (e) => {
-  e.preventDefault(); richiestaInstall = e;
-  $('#installa-testo').textContent = "Aggiungi l'app alla schermata Home";
-  $('#installa-btn').hidden = false;
-  mostraInstalla();
-});
-window.addEventListener('appinstalled', () => { $('#installa').hidden = true; localStorage.setItem('installata', '1'); });
-function mostraInstalla() {
-  const giaApp = matchMedia('(display-mode: standalone)').matches || localStorage.getItem('installata') || sessionStorage.getItem('no-installa');
-  if (!giaApp) $('#installa').hidden = false;
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); richiestaInstall = e; });
+window.addEventListener('appinstalled', () => { $('#installa-btn').hidden = true; });
+function passiInstallazione() {
+  const ua = navigator.userAgent;
+  if (/; wv\)|FBAN|FBAV|Instagram|WhatsApp|Line\/|GSA\//.test(ua)) return [
+    'Questo link è aperto dentro un\'altra app (es. WhatsApp): tocca ⋮ e scegli "Apri in Chrome".',
+    'In Chrome tocca di nuovo "Installa".'];
+  if (/SamsungBrowser/.test(ua)) return ['Tocca il menu ≡ in basso a destra.', 'Scegli "Aggiungi pagina a" → "Schermata Home".'];
+  if (/iPhone|iPad/.test(ua)) return ['Tocca il pulsante Condividi (quadrato con la freccia).', 'Scegli "Aggiungi alla schermata Home".'];
+  return ['Tocca il menu ⋮ in alto a destra di Chrome.', 'Scegli "Aggiungi a schermata Home" e poi "Installa".',
+    'Se vedi "Apri app", l\'app è già installata: cercala tra le app del telefono.'];
 }
 function preparaInstalla() {
-  $('#installa-btn').addEventListener('click', async () => {
-    if (!richiestaInstall) return;
-    richiestaInstall.prompt();
-    const r = await richiestaInstall.userChoice; richiestaInstall = null;
-    if (r.outcome === 'accepted') $('#installa').hidden = true;
+  const btn = $('#installa-btn');
+  btn.hidden = matchMedia('(display-mode: standalone)').matches;
+  btn.addEventListener('click', async () => {
+    if (richiestaInstall) {
+      richiestaInstall.prompt();
+      const r = await richiestaInstall.userChoice; richiestaInstall = null;
+      if (r.outcome === 'accepted') btn.hidden = true;
+      return;
+    }
+    $('#installa-passi').replaceChildren(...passiInstallazione().map((t) => { const li = document.createElement('li'); li.textContent = t; return li; }));
+    $('#installa-guida').showModal();
   });
-  $('#installa-chiudi').addEventListener('click', () => { $('#installa').hidden = true; sessionStorage.setItem('no-installa', '1'); });
-  // se dopo qualche secondo il browser non propone l'installazione, spiega come fare
-  setTimeout(() => {
-    if (richiestaInstall) return;
-    const ua = navigator.userAgent;
-    const interno = /; wv\)|FBAN|FBAV|Instagram|WhatsApp|Line\/|GSA\//.test(ua);
-    $('#installa-btn').hidden = true;
-    $('#installa-testo').textContent = interno
-      ? 'Stai usando il browser interno di un\'altra app: apri questo link in Chrome per installarla.'
-      : /iPhone|iPad/.test(ua) ? 'Tocca Condividi e poi "Aggiungi a Home".'
-      : 'Per installarla: menu ⋮ di Chrome → "Aggiungi a schermata Home" o "Installa app".';
-    mostraInstalla();
-  }, 4000);
 }
 
 async function avvia() {
