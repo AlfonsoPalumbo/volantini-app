@@ -4,8 +4,10 @@
   --testo: #1d2421;
   --tenue: #66706b;
   --linea: #e2e5e0;
-  --primario: #0f6e4f;
-  --primario-chiaro: #e3f1eb;
+  --primario: #00ffff;      /* sfondi principali (ciano) */
+  --su-primario: #06282b;   /* testo sopra il ciano */
+  --accento: #007a80;       /* testi e bordi in ciano scuro su bianco */
+  --primario-chiaro: #d6fbfb;
   --sconto: #c8312b;
   --lidl: #1f5fbf;
   --eurospin: #0b8a8a;
@@ -27,7 +29,7 @@ button, input { font: inherit; }
   position: sticky; top: 0; z-index: 5;
   display: flex; justify-content: space-between; align-items: flex-end;
   padding: calc(12px + env(safe-area-inset-top)) 16px 10px;
-  background: var(--primario); color: #fff;
+  background: var(--primario); color: var(--su-primario);
 }
 .testata h1 { margin: 0; font-size: 1.35rem; }
 .testata .sotto { margin: 2px 0 0; font-size: .82rem; opacity: .85; }
@@ -38,7 +40,7 @@ button, input { font: inherit; }
   background: #fff8e1; border-bottom: 1px solid #f0e2b0; font-size: .88rem;
 }
 .installa span { flex: 1; }
-#installa-btn { border: 0; background: var(--primario); color: #fff; padding: 8px 14px; border-radius: 10px; font-weight: 600; cursor: pointer; }
+#installa-btn { border: 0; background: var(--primario); color: var(--su-primario); padding: 8px 14px; border-radius: 10px; font-weight: 600; cursor: pointer; }
 #installa-chiudi { border: 0; background: transparent; font-size: 1rem; color: var(--tenue); cursor: pointer; }
 
 main { max-width: 760px; margin: 0 auto; padding: 12px 12px 0; }
@@ -52,7 +54,7 @@ input[type="search"], .riga-input input, .accesso input {
   border: 1px solid var(--linea); background: var(--carta); color: var(--testo);
   padding: 6px 12px; border-radius: 999px; font-size: .88rem; cursor: pointer;
 }
-.chip.attivo { background: var(--primario); border-color: var(--primario); color: #fff; }
+.chip.attivo { background: var(--primario); border-color: var(--primario); color: var(--su-primario); }
 .chip .x { margin-left: 6px; opacity: .7; }
 .segmenti { display: inline-flex; background: var(--linea); border-radius: 10px; padding: 3px; width: fit-content; }
 .seg { border: 0; background: transparent; padding: 6px 14px; border-radius: 8px; cursor: pointer; color: var(--tenue); }
@@ -70,13 +72,13 @@ input[type="search"], .riga-input input, .accesso input {
 .catena { font-weight: 700; color: #fff; padding: 1px 7px; border-radius: 6px; }
 .catena.lidl { background: var(--lidl); } .catena.eurospin { background: var(--eurospin); } .catena.esselunga { background: var(--esselunga); }
 .validita { color: var(--tenue); }
-.validita.futuro { color: var(--primario); font-weight: 600; }
+.validita.futuro { color: var(--accento); font-weight: 600; }
 .nome { font-weight: 600; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .dettagli { color: var(--tenue); font-size: .8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .prezzi { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
 .prezzo { font-size: 1.15rem; font-weight: 800; }
 .pieno { color: var(--tenue); text-decoration: line-through; font-size: .85rem; }
-.mecc { font-size: .72rem; background: var(--primario-chiaro); color: var(--primario); padding: 1px 6px; border-radius: 6px; }
+.mecc { font-size: .72rem; background: var(--primario-chiaro); color: var(--accento); padding: 1px 6px; border-radius: 6px; }
 .sconto {
   position: absolute; top: 10px; right: 10px;
   background: var(--sconto); color: #fff; font-weight: 800; font-size: .82rem;
@@ -86,13 +88,13 @@ input[type="search"], .riga-input input, .accesso input {
 .stella { position: absolute; bottom: 6px; right: 6px; border: 0; background: transparent; font-size: 1.35rem; color: #b9a24a; cursor: pointer; padding: 6px; }
 .stella.attiva { color: #e0a800; }
 
-.altri { display: block; margin: 14px auto; padding: 10px 22px; border-radius: 999px; border: 1px solid var(--primario); background: var(--carta); color: var(--primario); font-weight: 600; cursor: pointer; }
+.altri { display: block; margin: 14px auto; padding: 10px 22px; border-radius: 999px; border: 1px solid var(--accento); background: var(--carta); color: var(--accento); font-weight: 600; cursor: pointer; }
 
 .box { background: var(--carta); border-radius: var(--raggio); padding: 14px; margin-bottom: 10px; }
 .box h2 { margin: 0 0 6px; font-size: 1.05rem; }
 .nota { color: var(--tenue); font-size: .85rem; margin: 0 0 10px; }
 .riga-input { display: flex; gap: 8px; margin-bottom: 10px; }
-.riga-input button, .accesso button { border: 0; background: var(--primario); color: #fff; padding: 0 16px; border-radius: 12px; font-weight: 600; cursor: pointer; }
+.riga-input button, .accesso button { border: 0; background: var(--primario); color: var(--su-primario); padding: 0 16px; border-radius: 12px; font-weight: 600; cursor: pointer; }
 .suggerimenti { margin-top: 10px; font-size: .82rem; color: var(--tenue); }
 .suggerimenti .chip { font-size: .8rem; padding: 4px 10px; margin: 4px 4px 0 0; }
 
@@ -104,7 +106,7 @@ input[type="search"], .riga-input input, .accesso input {
 .vol:first-of-type { border-top: 0; }
 .vol .t { font-weight: 600; }
 .vol .d { color: var(--tenue); font-size: .8rem; }
-.vol a { white-space: nowrap; color: var(--primario); font-weight: 600; text-decoration: none; }
+.vol a { white-space: nowrap; color: var(--accento); font-weight: 600; text-decoration: none; }
 .vuoto { color: var(--tenue); font-size: .85rem; }
 details summary { cursor: pointer; color: var(--tenue); font-size: .85rem; margin-top: 10px; }
 
@@ -116,7 +118,7 @@ details summary { cursor: pointer; color: var(--tenue); font-size: .85rem; margi
 }
 .scheda { border: 0; background: transparent; padding: 8px 0 10px; display: grid; gap: 2px; justify-items: center; color: var(--tenue); font-size: .75rem; cursor: pointer; }
 .scheda span { font-size: 1.2rem; line-height: 1.2; }
-.scheda.attiva { color: var(--primario); font-weight: 700; }
+.scheda.attiva { color: var(--accento); font-weight: 700; }
 
 .accesso { position: fixed; inset: 0; z-index: 20; background: var(--primario); display: grid; place-items: center; padding: 24px; }
 .accesso-box { background: var(--carta); border-radius: 20px; padding: 26px 22px; width: min(360px, 100%); display: grid; gap: 12px; text-align: center; justify-items: center; }
